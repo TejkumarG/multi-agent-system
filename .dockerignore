@@ -1,0 +1,46 @@
+# Virtual environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data (will be mounted as volume)
+data/
+*.db
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Misc
+*.log
+*.tmp
+.env.local
+
+# Claude AI
+CLAUDE.md
+.claude/
+claude_output/
+*.claude
+
+# Documentation (not needed in container)
+README.md
+CHECKLIST.md
+*.md
