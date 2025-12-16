@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from apps.api_gateway.routes import goals, hitl, health, ingest
 from common.config import settings
 from common.logging import get_logger
+from common import tracing
 
 log = get_logger("api_gateway")
 
@@ -19,7 +20,10 @@ async def lifespan(app: FastAPI):
     from common import database as db
     await db.init_db()
     log.info("api_startup", host=settings.api_host, port=settings.api_port)
+    log.info("langfuse_status", enabled=tracing.langfuse is not None)
     yield
+    # Flush traces on shutdown
+    tracing.flush()
     log.info("api_shutdown")
 
 

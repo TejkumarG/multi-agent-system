@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from common.logging import get_logger
 from common.models import Goal
 from common import database as db
+from common import tracing
 from apps.orchestrator.engine import orchestrator
 
 log = get_logger("goals")
@@ -29,6 +30,8 @@ class GoalResponse(BaseModel):
 async def _process_goal_background(goal: Goal):
     """Background task to process goal."""
     await orchestrator.process_goal(goal)
+    # Flush traces to Langfuse after goal completion
+    tracing.flush()
 
 
 @router.post("/goals", response_model=GoalResponse)
@@ -50,6 +53,7 @@ async def submit_goal_sync(request: GoalRequest):
     goal = Goal(id=goal_id, description=request.description, metadata=request.metadata)
 
     result = await orchestrator.process_goal(goal)
+    tracing.flush()  # Flush traces to Langfuse
     return {"goal_id": goal_id, **result}
 
 
